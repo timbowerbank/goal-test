@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\OrganisationReporter\DashboardController;
 use App\Http\Controllers\OrganisationReporter\RegionController;
+use App\Http\Controllers\OrganisationReporter\HomeController;
 
 
 
@@ -21,5 +22,7 @@ Route::middleware(['auth', 'organisation-reporter.org.access'])
         Route::get('dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
         Route::get('regions/{region_id}', [RegionController::class, 'show'])->name('view-region');
+
+        Route::get('homes', [HomeController::class, 'index'])->name('view-all-homes');
 
 });

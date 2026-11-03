@@ -38,7 +38,7 @@
                     <x-shared.card-metric-simple
                         headline="Active Homes"
                         :metric="$homeCount"
-                        button-url="#"
+                        button-url="{{ route('organisation-reporter.view-all-homes', ['org_id' => $organisation->id]) }}"
                         button-label="View All Homes"
                     />
                 </div>

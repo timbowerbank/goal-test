@@ -19,7 +19,7 @@ class OrganisationPolicy
     }
 
     // *** view() ***
-    public function view(User $user, Organisation $organisation) {
+    public function view(User $user, Organisation $organisation): bool {
 
         if($user->organisationReporter) {
             $organisationReporter = $user->organisationReporter;
