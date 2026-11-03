@@ -51,8 +51,6 @@
                 :region-id="$region->id"
                 :is-card="false"
                 role="regional-operator"
-
-
             ></x-shared.list-clients>
 
         @endsection

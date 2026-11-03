@@ -25,4 +25,6 @@ Route::middleware(['auth', 'organisation-reporter.org.access'])
 
         Route::get('homes', [HomeController::class, 'index'])->name('view-all-homes');
 
+        Route::get('homes/{home_id}', [HomeController::class, 'show'])->name('view-home');
+
 });

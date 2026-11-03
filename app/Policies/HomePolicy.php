@@ -6,6 +6,7 @@ use App\Models\User;
 use App\Models\Home;
 use App\Enums\HomeStatus;
 use App\Enums\RegionalOperatorStatus;
+use App\Enums\OrganisationReporterStatus;
 
 class HomePolicy
 {
@@ -52,6 +53,14 @@ class HomePolicy
                     && $regionalOperator->is_verified
                     && $regionalOperator->ro_status === RegionalOperatorStatus::Active;
 
+        } else if($user->organisationReporter) {
+
+            $organisationReporter = $user->organisationReporter;
+
+            return $home->organisations()->where('organisations.id', $organisationReporter->organisation_id)->exists()
+                    && $home->home_status === HomeStatus::Active
+                    && $organisationReporter->is_verified
+                    && $organisationReporter->org_reporter_status === OrganisationReporterStatus::Active;
 
         } else {
 

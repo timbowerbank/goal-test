@@ -38,7 +38,8 @@
                         <a href="{{ route('manager.view-carer', ['org_id' => $orgId, 'home_id' => $home->id, 'carer_id' => $carer->id]) }}" class="btn btn-secondary btn-sm">View</a>
                         @elseif($role === 'regional-operator')
                         <a href="{{ route('regional-operator.view-carer', ['org_id' => $orgId, 'region_id' => $regionId, 'carer_id' => $carer->id, 'filterType' => 'all', 'sortDir' => 'asc', 'sortBy' => 'due_at']) }}" class="btn btn-secondary btn-sm">View</a>
-
+                        @elseif($role === 'organisation-reporter')
+                        <a href="#" class="btn btn-secondary btn-sm">View</a>
                         @endif
                     </td>
                 </tr>
