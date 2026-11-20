@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\OrganisationReporter\DashboardController;
 use App\Http\Controllers\OrganisationReporter\RegionController;
 use App\Http\Controllers\OrganisationReporter\HomeController;
+use App\Http\Controllers\OrganisationReporter\ManagerController;
 
 
 
@@ -26,5 +27,7 @@ Route::middleware(['auth', 'organisation-reporter.org.access'])
         Route::get('homes', [HomeController::class, 'index'])->name('view-all-homes');
 
         Route::get('homes/{home_id}', [HomeController::class, 'show'])->name('view-home');
+
+        Route::get('managers', [ManagerController::class, 'index'])->name('view-managers');
 
 });

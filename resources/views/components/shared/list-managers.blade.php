@@ -1,6 +1,6 @@
 @props([
     'managers',
-    'home',
+    'home' => null,
     'region-id' => null,
     'headline',
     'has-headline',
