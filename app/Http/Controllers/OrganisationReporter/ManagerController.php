@@ -94,7 +94,7 @@ class ManagerController extends Controller
                             ->with(
                                 [
                                     'user',
-                                    'homes' => function($q){
+                                    'homes' => function($q) use ($org_id){
                                         return $q   ->where('homes.home_status', HomeStatus::Active)
                                                     ->currentlyBelongsToOrganisation($org_id)
                                                     ->orderBy('homes.home_name');
