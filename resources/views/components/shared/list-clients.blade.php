@@ -1,6 +1,6 @@
 @props([
     'clients',
-    'home',
+    'home' => null,
     'headline',
     'has-headline',
     'org-id',

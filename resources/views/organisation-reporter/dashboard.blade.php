@@ -56,7 +56,7 @@
                     <x-shared.card-metric-simple
                         headline="Active Clients"
                         :metric="$clientCount"
-                        button-url="#"
+                        button-url="{{ route('organisation-reporter.view-clients', ['org_id' => $organisation->id]) }}"
                         button-label="View All Clients"
                     />
                 </div>
