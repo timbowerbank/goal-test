@@ -18,12 +18,4 @@
                 role="organisation-reporter"
             ></x-shared.list-managers>
 
-            {{-- 
-            
-                
-
-                
-            
-            --}}
-
         @endsection

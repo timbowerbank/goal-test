@@ -63,5 +63,55 @@ class ManagerController extends Controller
     }
 
 
+    // *** show() ***
+    // view manager for the organisation
+
+    // middleware guarantees that
+    // user is authenticated
+    // user is verified and active
+    // user belongs to the organisation
+
+    // organisation policy ensures that
+    // user belongs to organisation
+    // organisation is active
+    // organisationReporter is active and verified
+
+    // manager policy ensures that user belongs to the same organisation as the manager
+    // manager is active
+    // user is verified
+    // user is active
+    public function show($org_id, $manager_id) {
+
+        // get the organisation
+        $organisation = Organisation::where('organisation_status', OrganisationStatus::Active)->findOrFail($org_id);
+
+        // authorize the user to view the organisation
+        $this->authorize('view', $organisation);
+
+        // get the manager
+        $manager = Manager::where('manager_status', ManagerStatus::Active)
+                            ->currentlyBelongsToOrganisation($org_id)
+                            ->with(
+                                [
+                                    'user',
+                                    'homes' => function($q){
+                                        return $q   ->where('homes.home_status', HomeStatus::Active)
+                                                    ->currentlyBelongsToOrganisation($org_id)
+                                                    ->orderBy('homes.home_name');
+                                    },
+                                ]
+                            )
+                            ->findOrFail($manager_id);
+
+        // authorise the user to view this manager
+        $this->authorize('view', $manager);
+
+
+        return view('organisation-reporter.manager')
+                ->with('organisation', $organisation)
+                ->with('manager', $manager);
+    }
+
+
 
 }

@@ -39,7 +39,7 @@
                         @elseif($role === 'regional-operator')
                         <a href="{{ route('regional-operator.view-manager', ['org_id' => $orgId, 'region_id' => $regionId, 'manager_id' => $manager->id]) }}" class="btn btn-secondary btn-sm">View</a>
                         @elseif($role === 'organisation-reporter')
-                        <a href="#" class="btn btn-secondary btn-sm">View</a>
+                        <a href="{{ route('organisation-reporter.view-manager', ['org_id' => $orgId, 'manager_id' => $manager->id]) }}" class="btn btn-secondary btn-sm">View</a>
                         @endif
                     </td>
                 </tr>
