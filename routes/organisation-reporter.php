@@ -6,6 +6,7 @@ use App\Http\Controllers\OrganisationReporter\RegionController;
 use App\Http\Controllers\OrganisationReporter\HomeController;
 use App\Http\Controllers\OrganisationReporter\ManagerController;
 use App\Http\Controllers\OrganisationReporter\ClientController;
+use App\Http\Controllers\OrganisationReporter\CarerController;
 
 
 
@@ -32,5 +33,7 @@ Route::middleware(['auth', 'organisation-reporter.org.access'])
         Route::get('managers', [ManagerController::class, 'index'])->name('view-managers');
 
         Route::get('clients', [ClientController::class, 'index'])->name('view-clients');
+
+        Route::get('carers', [CarerController::class, 'index'])->name('view-carers');
 
 });
