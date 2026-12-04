@@ -77,6 +77,8 @@
                                 <a href="{{ route('regional-operator.view-goal', ['org_id' => $orgId, 'region_id' => $regionId, 'client_id' => $clientId, 'goal_id' => $goal->id]) }}" class="btn btn-secondary btn-sm">View Goal</a>
 
 
+                            @elseif($role === 'organisation-reporter')
+                                <a href="#" class="btn btn-secondary btn-sm">View</a>
                             @endif
                         </td>
                     </tr>

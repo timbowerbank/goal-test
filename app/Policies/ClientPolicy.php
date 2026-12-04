@@ -5,7 +5,11 @@ namespace App\Policies;
 use App\Models\User;
 use App\Models\Client;
 use App\Enums\ClientStatus;
+use App\Enums\OrganisationStatus;
+use App\Enums\OrganisationReporterStatus;
 use App\Enums\RegionalOperatorStatus;
+use App\Enums\HomeStatus;
+
 
 class ClientPolicy
 {
@@ -52,6 +56,19 @@ class ClientPolicy
                     $client->client_status === ClientStatus::Active;
 
 
+        } else if ($user->organisationReporter) {
+
+            $organisationReporter = $user->organisationReporter;
+
+            return $organisationReporter->is_verified
+                && $organisationReporter->org_reporter_status === OrganisationReporterStatus::Active
+                && $client->client_status === ClientStatus::Active
+                && $client->home?->home_status === HomeStatus::Active
+                && $client->home->organisations()
+                    ->where('organisations.id', $organisationReporter->organisation_id)
+                    ->where('organisations.organisation_status', OrganisationStatus::Active)
+                    ->exists();   
+        
         } else {
             return false;
         }

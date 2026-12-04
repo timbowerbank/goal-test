@@ -34,6 +34,7 @@ Route::middleware(['auth', 'organisation-reporter.org.access'])
         Route::get('managers/{manager_id}', [ManagerController::class, 'show'])->name('view-manager');
 
         Route::get('clients', [ClientController::class, 'index'])->name('view-clients');
+        Route::get('clients/{client_id}', [ClientController::class, 'show'])->name('view-client');
 
         Route::get('carers', [CarerController::class, 'index'])->name('view-carers');
 
